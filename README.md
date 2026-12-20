@@ -34,8 +34,6 @@ A few things worth knowing:
 
 - **the raw-tensor net overfits.** Val loss bottoms out at 0.628 around epoch 10 and then climbs to 0.664 while train loss keeps falling to 0.34. Adding dropout and weight decay (the `nn.Module` version) fixes that.
 - **picking the epoch.** All three seeds (42, 0, 1) hit their lowest val loss at epoch 3 (0.457–0.466). F1 keeps wobbling a little after that (0.754–0.766 at epochs 6 and 8), but val loss is rising, so I stopped at 4 epochs.
-- **L2 doesn't help the logistic regression.** I swept λ from 1e-5 to 0.1. Small values change nothing (F1 identical to no penalty), bigger values only hurt. Starting from zero weights and stopping after a fixed number of steps already regularizes it.
-- **dropping rare words doesn't help either.** Keeping only words seen twice shrinks the vocabulary from about 13.8k to 5.8k with no gain in F1.
 
 ## the final model
 
