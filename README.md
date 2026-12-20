@@ -48,11 +48,13 @@ token ids (B, 36)
 
 Trained on all 6,893 cleaned tweets (vocabulary rebuilt on all of them), seed 42, 4 epochs, AdamW (lr 0.0015, weight decay 0.045), batch 32. This is the model behind the 0.79650 submission.
 
-## what I learned
+## results
 
-All the models land between 0.74 and 0.77 val F1, and that spread is noise. With 690 validation tweets, F1 moves by about ±0.02 by chance alone. The same unseeded neural net code gave 0.758 on one run and 0.770 on the next. So the honest conclusion: **logistic regression is as good as the neural net here.** The ceiling is the bag-of-words features, not the model on top of them. The public score (0.797) sits above val because the final model saw all the data and both numbers are noisy.
+All models land between 0.74 and 0.77 val F1. With 690 validation tweets, F1 moves by about ±0.02 by chance alone, so these models are tied: the same unseeded neural net code gave 0.758 on one run and 0.770 on the next. Logistic regression is as good as the neural net here. The limit is the bag-of-words features, not the model on top of them.
 
-Next step would be a pretrained model (e.g. fine-tuning DistilBERT), which is where the real gains on this dataset are.
+The public score (0.797) is higher than val because the final model trained on all the data, and both numbers are noisy.
+
+A pretrained model (e.g. fine-tuned DistilBERT) is the obvious next step.
 
 ## run it
 
